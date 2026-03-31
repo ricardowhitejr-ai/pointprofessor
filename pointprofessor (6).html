@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point Professor - Learn to Travel Free</title>
+<meta name="description" content="The beginner's guide to earning and redeeming hotel and flight points. Free, forever.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EDE5D4;
+    --cream-deeper: #E0D5C0;
+    --gold: #C9973A;
+    --gold-light: #E8B84B;
+    --gold-pale: #F7E9C8;
+    --navy: #1A2744;
+    --navy-mid: #243358;
+    --navy-light: #2E4070;
+    --ink: #1C1810;
+    --ink-soft: #3D3525;
+    --muted: #7A6E5A;
+    --rule: #C9B896;
+    --white: #FDFAF4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── SCROLL REVEAL ───────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+
+  /* ─── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    background: rgba(26, 39, 68, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--gold);
+    padding: 0 48px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.3s;
+  }
+
+  nav.scrolled {
+    background: rgba(26, 39, 68, 0.98);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-mark {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--gold);
+    background: var(--navy-mid);
+  }
+
+  .logo-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 8%;
+    display: block;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(253,250,244,0.75);
+    text-decoration: none;
+    font-family: 'Source Serif 4', serif;
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0; right: 0;
+    height: 1.5px;
+    background: var(--gold-light);
+    transform: scaleX(0);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: center;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    padding: 8px 20px !important;
+    border-radius: 4px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* HAMBURGER */
+  .nav-hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 36px; height: 36px;
+    position: relative;
+    z-index: 600;
+    flex-shrink: 0;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px; height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    position: absolute;
+    left: 7px;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-hamburger span:nth-child(1) { top: 10px; }
+  .nav-hamburger span:nth-child(2) { top: 17px; }
+  .nav-hamburger span:nth-child(3) { top: 24px; }
+  .nav-hamburger.open span:nth-child(1) { top: 17px; transform: rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: translateX(-8px); }
+  .nav-hamburger.open span:nth-child(3) { top: 17px; transform: rotate(-45deg); }
+
+  /* MOBILE MENU OVERLAY */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(26, 39, 68, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 490;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .mobile-menu.open {
+    display: flex;
+    opacity: 1;
+  }
+  .mobile-menu a {
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    padding: 16px 0;
+    letter-spacing: -0.3px;
+    transition: color 0.2s;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .mobile-menu.open a {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s ease, transform 0.4s ease, color 0.2s;
+  }
+  .mobile-menu.open a:nth-child(1) { transition-delay: 0.05s; }
+  .mobile-menu.open a:nth-child(2) { transition-delay: 0.1s; }
+  .mobile-menu.open a:nth-child(3) { transition-delay: 0.15s; }
+  .mobile-menu.open a:nth-child(4) { transition-delay: 0.2s; }
+  .mobile-menu.open a:nth-child(5) { transition-delay: 0.25s; }
+  .mobile-menu.open a:nth-child(6) { transition-delay: 0.3s; }
+  .mobile-menu a:hover { color: var(--gold-light); }
+  .mobile-menu .mobile-cta {
+    margin-top: 24px;
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 14px 40px;
+    border-radius: 6px;
+    font-size: 18px;
+  }
+
+  /* LANGUAGE TOGGLE */
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(201,151,58,0.4);
+    border-radius: 20px;
+    padding: 3px 5px;
+    flex-shrink: 0;
+  }
+
+  .lang-btn {
+    background: none;
+    border: none;
+    color: rgba(253,250,244,0.55);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  .lang-btn:hover:not(.active) { color: var(--gold-light); }
+
+  .nav-right-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* ─── HERO ────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--navy);
+    padding: 80px 64px 80px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    top: 0; right: -1px; bottom: 0;
+    width: 60px;
+    background: var(--navy);
+    clip-path: polygon(0 0, 0% 100%, 100% 100%);
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 4.5vw, 68px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 28px;
+    letter-spacing: -1px;
+  }
+
+  .hero-headline em { color: var(--gold-light); font-style: italic; }
+
+  .hero-subhead {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(253,250,244,0.72);
+    line-height: 1.7;
+    margin-bottom: 48px;
+    max-width: 440px;
+  }
+
+  .hero-cta-group { display: flex; flex-direction: column; gap: 12px; max-width: 400px; }
+
+  .hero-email-form {
+    display: flex;
+    border: 1.5px solid var(--gold);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .hero-email-form:focus-within {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 0 3px rgba(201, 151, 58, 0.2);
+  }
+
+  .hero-email-form input {
+    flex: 1;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: var(--white);
+    font-family: 'Source Serif 4', serif;
+    font-size: 16px;
+    outline: none;
+    min-width: 0;
+  }
+
+  .hero-email-form input::placeholder { color: rgba(253,250,244,0.4); }
+
+  .hero-email-form button {
+    padding: 14px 24px;
+    background: var(--gold);
+    border: none;
+    color: var(--navy);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .hero-email-form button:hover { background: var(--gold-light); }
+
+  .hero-disclaimer { font-size: 13px; color: rgba(253,250,244,0.4); font-style: italic; }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,183,150,0.25);
+  }
+
+  .hero-stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .hero-stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(253,250,244,0.45);
+    font-weight: 400;
+  }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 64px;
+  }
+
+  .professor-card {
+    background: var(--white);
+    border: 1.5px solid var(--rule);
+    border-radius: 16px;
+    padding: 0 0 40px;
+    text-align: center;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(26,39,68,0.12), 0 4px 16px rgba(26,39,68,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s;
+  }
+
+  .professor-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 70px rgba(26,39,68,0.16), 0 8px 24px rgba(26,39,68,0.08);
+  }
+
+  .professor-avatar {
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+  }
+
+  .professor-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .professor-card:hover .professor-avatar img {
+    transform: scale(1.03);
+  }
+
+  .professor-card-body { padding: 24px 32px 0; }
+
+  .professor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .professor-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .professor-bio {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+    font-style: italic;
+    border-top: 1px solid var(--cream-dark);
+    padding-top: 20px;
+    margin-bottom: 0;
+  }
+
+  .professor-credentials {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .credential-tag {
+    background: var(--gold-pale);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ─── SECTION BASE ────────────────────────────────── */
+  section { position: relative; }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+
+  /* ─── ABOUT / MISSION ─────────────────────────────── */
+  .about-section {
+    padding: 100px 0;
+    background: var(--white);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual { position: relative; padding-bottom: 24px; }
+
+  .about-card-main {
+    background: var(--navy);
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+  }
+
+  .about-avatar-large {
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+  }
+
+  .about-avatar-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .about-card-body { padding: 32px 40px 36px 32px; }
+
+  .about-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .about-title-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .about-quote {
+    font-size: 15px;
+    font-style: italic;
+    color: rgba(253,250,244,0.7);
+    line-height: 1.65;
+    border-top: 1px solid rgba(201,183,150,0.2);
+    padding-top: 20px;
+  }
+
+  .about-floating-card {
+    position: absolute;
+    bottom: -24px; right: -16px;
+    background: var(--gold);
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 8px 24px rgba(26,39,68,0.3);
+    z-index: 3;
+  }
+  @media (max-width: 900px) {
+    .about-floating-card { bottom: -20px; right: 12px; }
+  }
+
+  .about-floating-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .about-floating-label { font-size: 13px; color: var(--navy-light); margin-top: 2px; }
+
+  .about-content .section-label { margin-bottom: 12px; }
+  .about-content .section-title { margin-bottom: 24px; }
+
+  .about-body {
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .about-pillar {
+    padding: 20px;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .about-pillar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26,39,68,0.08);
+  }
+
+  .about-pillar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .about-pillar-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ─── HOW IT WORKS ────────────────────────────────── */
+  .how-it-works {
+    background: var(--cream);
+    padding: 120px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .how-header { text-align: center; margin-bottom: 80px; }
+  .how-header .section-label { justify-content: center; }
+  .how-header .section-label::before { display: none; }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+
+  .step {
+    position: relative;
+    padding: 0 16px;
+  }
+
+  .step-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 160px;
+    font-weight: 900;
+    color: var(--cream-dark);
+    line-height: 0.8;
+    letter-spacing: -8px;
+    position: absolute;
+    top: -20px;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: color 0.4s;
+  }
+
+  .step:hover .step-number { color: var(--cream-deeper); }
+
+  .step-icon {
+    position: relative;
+    z-index: 1;
+    width: 60px; height: 60px;
+    background: var(--navy);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    margin-top: 40px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .step:hover .step-icon {
+    transform: scale(1.08);
+    box-shadow: 0 8px 24px rgba(26,39,68,0.15);
+  }
+  .step-icon svg { width: 24px; height: 24px; }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── CARDS ───────────────────────────────────────── */
+  .cards-section { padding: 100px 0; background: var(--cream); }
+
+  .cards-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 56px;
+    gap: 24px;
+  }
+
+  .cards-header-right {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    text-align: right;
+    max-width: 280px;
+    line-height: 1.5;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .card-rec {
+    background: var(--white);
+    border: 1.5px solid var(--rule);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-rec:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(26,39,68,0.14);
+  }
+
+  .card-rec-header {
+    background: var(--navy);
+    padding: 28px 28px 24px;
+    position: relative;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .card-rec-badge {
+    position: absolute;
+    top: 20px; left: 20px;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+
+  .card-rec-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .card-rec-issuer {
+    font-size: 13px;
+    color: rgba(253,250,244,0.5);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+
+  .card-rec-body {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-bonus {
+    background: var(--gold-pale);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .card-bonus-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .card-bonus-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .card-bonus-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .card-features { list-style: none; margin-bottom: 24px; flex: 1; }
+
+  .card-features li {
+    font-size: 14px;
+    color: var(--ink-soft);
+    padding: 7px 0;
+    border-bottom: 1px solid var(--cream-dark);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+
+  .card-features li:last-child { border-bottom: none; }
+
+  .card-features li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .card-grade { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+
+  .card-grade-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  .grade-badge {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--white);
+    background: var(--navy);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-apply-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: background 0.2s, transform 0.2s;
+    border: none;
+    cursor: pointer;
+    margin-top: auto;
+  }
+
+  .card-apply-btn:hover {
+    background: var(--navy-light);
+    transform: translateY(-1px);
+  }
+
+  .affiliate-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ─── CALCULATOR ──────────────────────────────────── */
+  .calculator-section {
+    padding: 100px 0;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .calculator-section::before {
+    content: 'CALCULATE';
+    position: absolute;
+    right: -40px; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: -4px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .calculator-section .section-title { color: var(--white); }
+
+  .calc-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+    margin-top: 56px;
+  }
+
+  .calc-intro { font-size: 17px; color: rgba(253,250,244,0.65); line-height: 1.75; margin-top: 20px; }
+
+  .calc-source-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+    font-size: 14px;
+    color: var(--gold);
+    font-style: italic;
+  }
+  .calc-source-note svg { flex-shrink: 0; }
+
+  .calc-box {
+    background: rgba(253,250,244,0.06);
+    border: 1px solid rgba(201,183,150,0.25);
+    border-radius: 12px;
+    padding: 40px;
+  }
+
+  .calc-field { margin-bottom: 24px; }
+
+  .calc-field label {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .calc-field input, .calc-field select {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,183,150,0.3);
+    border-radius: 6px;
+    color: var(--white);
+    font-family: 'Source Serif 4', serif;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .calc-field input:focus, .calc-field select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 151, 58, 0.15);
+  }
+  .calc-field select option { background: var(--navy); color: var(--white); }
+
+  .calc-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--gold);
+    border: none;
+    border-radius: 8px;
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 8px;
+  }
+
+  .calc-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .calc-result {
+    display: none;
+    margin-top: 24px;
+    padding: 24px;
+    background: rgba(201,151,58,0.12);
+    border: 1px solid rgba(201,151,58,0.4);
+    border-radius: 8px;
+    text-align: center;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .calc-result.visible { display: block; }
+
+  .calc-result-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .calc-result-label { font-size: 14px; color: rgba(253,250,244,0.6); }
+
+  /* ─── GUIDES ──────────────────────────────────────── */
+  .guides-section {
+    padding: 100px 0;
+    background: var(--cream-dark);
+    border-top: 1px solid var(--rule);
+  }
+
+  .guides-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 2px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .guide-card {
+    background: var(--white);
+    padding: 36px;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s, transform 0.2s;
+    display: block;
+  }
+
+  .guide-card:hover { background: var(--cream); }
+
+  .guide-card.featured {
+    grid-row: 1 / 3;
+    background: var(--navy);
+    padding: 48px;
+  }
+
+  .guide-card.featured:hover { background: var(--navy-mid); }
+
+  .guide-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .guide-card.featured .guide-cat { color: var(--gold-light); }
+
+  .guide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .guide-card.featured .guide-title { font-size: 30px; color: var(--white); margin-bottom: 16px; }
+
+  .guide-excerpt { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .guide-card.featured .guide-excerpt { font-size: 16px; color: rgba(253,250,244,0.65); margin-bottom: 28px; }
+
+  .guide-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-top: 16px;
+    transition: gap 0.2s;
+  }
+
+  .guide-card:hover .guide-read-more { gap: 10px; }
+  .guide-read-more::after { content: '→'; transition: transform 0.2s; }
+  .guide-card:hover .guide-read-more::after { transform: translateX(2px); }
+
+  /* ─── NEWSLETTER ──────────────────────────────────── */
+  .newsletter-section {
+    padding: 120px 0;
+    background: var(--navy);
+    border-top: 2px solid var(--gold);
+    border-bottom: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .newsletter-section::before {
+    content: 'ENROLL';
+    position: absolute;
+    left: -20px; top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: -4px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .newsletter-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 48px;
+  }
+
+  .newsletter-icon {
+    width: 80px; height: 80px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    font-size: 36px;
+    box-shadow: 0 8px 32px rgba(201,151,58,0.3);
+  }
+
+  .newsletter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4.5vw, 52px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .newsletter-sub {
+    font-size: 17px;
+    color: rgba(253,250,244,0.6);
+    line-height: 1.7;
+    margin-bottom: 44px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    padding: 18px 24px;
+    border: 1.5px solid rgba(201,183,150,0.3);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    font-family: 'Source Serif 4', serif;
+    font-size: 16px;
+    color: var(--white);
+    outline: none;
+    min-width: 0;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .newsletter-form input::placeholder { color: rgba(253,250,244,0.35); font-style: italic; }
+  .newsletter-form input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 151, 58, 0.15);
+  }
+
+  .newsletter-form button {
+    padding: 18px 32px;
+    background: var(--gold);
+    border: none;
+    border-radius: 8px;
+    color: var(--navy);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+
+  .newsletter-form button:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .newsletter-perks {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  .newsletter-perk {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(253,250,244,0.45);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .newsletter-perk::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    width: 22px; height: 22px;
+    border: 1.5px solid rgba(201,151,58,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ─── FOOTER ──────────────────────────────────────── */
+  footer {
+    background: var(--navy);
+    border-top: 2px solid var(--gold);
+    padding: 64px 0 40px;
+  }
+
+  .footer-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(201,183,150,0.2);
+  }
+
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-brand-desc { font-size: 14px; color: rgba(253,250,244,0.5); line-height: 1.65; max-width: 260px; }
+
+  .footer-col-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-links a {
+    color: rgba(253,250,244,0.55);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-copy { font-size: 13px; color: rgba(253,250,244,0.35); }
+
+  .footer-disclosure {
+    font-size: 12px;
+    color: rgba(253,250,244,0.3);
+    font-style: italic;
+    max-width: 500px;
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  /* ─── CARD EXPANDABLE DEEP DIVE ───────────────────── */
+  .card-expand-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    border-top: 1px solid var(--cream-dark);
+    padding: 14px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 16px;
+    transition: color 0.2s;
+  }
+  .card-expand-trigger:hover { color: var(--gold-light); }
+  .card-expand-trigger svg { transition: transform 0.3s; }
+  .card-expand-trigger.open svg { transform: rotate(180deg); }
+
+  .card-deep-dive {
+    display: none;
+    border-top: 1px solid var(--cream-dark);
+    margin-top: 4px;
+    padding-top: 20px;
+    animation: fadeUp 0.3s ease both;
+  }
+  .card-deep-dive.open { display: block; }
+
+  .deep-section { margin-bottom: 20px; }
+  .deep-section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .deep-section-title::before {
+    content: '';
+    width: 16px; height: 1px;
+    background: var(--rule);
+    display: inline-block;
+  }
+
+  .deep-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--cream-dark);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .deep-row:last-child { border-bottom: none; }
+  .deep-row-key {
+    color: var(--muted);
+    min-width: 110px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding-top: 1px;
+    flex-shrink: 0;
+  }
+  .deep-row-val {
+    color: var(--ink-soft);
+    flex: 1;
+  }
+  .deep-row-val strong {
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+
+  .transfer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .transfer-pill {
+    background: var(--cream-dark);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: var(--ink-soft);
+    padding: 3px 10px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .transfer-pill:hover {
+    background: var(--gold-pale);
+    border-color: var(--gold);
+    color: var(--navy);
+  }
+  .transfer-pill::after {
+    content: ' ↗';
+    font-size: 8px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .transfer-pill:hover::after { opacity: 0.6; }
+
+  .professor-take {
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: rgba(253,250,244,0.8);
+    line-height: 1.6;
+    font-style: italic;
+    margin-top: 4px;
+  }
+  .professor-take strong { color: var(--gold-light); font-style: normal; }
+
+  /* ─── ROI CALCULATOR ────────────────────────────────── */
+  .roi-section {
+    padding: 100px 0;
+    background: var(--white);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .roi-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+    margin-top: 56px;
+  }
+  .roi-box {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 40px;
+  }
+  .roi-result {
+    display: none;
+    margin-top: 24px;
+    padding: 28px;
+    background: var(--navy);
+    border-radius: 12px;
+    animation: fadeUp 0.4s ease both;
+  }
+  .roi-result.visible { display: block; }
+  .roi-result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(201,183,150,0.2);
+  }
+  .roi-result-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .roi-result-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .roi-positive { color: #4CAF50; }
+  .roi-negative { color: #ef5350; }
+  .roi-breakdown { display: flex; flex-direction: column; gap: 10px; }
+  .roi-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: rgba(253,250,244,0.7);
+  }
+  .roi-line-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--gold-light);
+  }
+  .roi-verdict {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(201,183,150,0.2);
+    font-size: 14px;
+    color: rgba(253,250,244,0.8);
+    font-style: italic;
+    line-height: 1.6;
+  }
+  .roi-verdict strong { color: var(--gold-light); font-style: normal; }
+
+  @media (max-width: 900px) {
+    .roi-section { padding: 72px 0; }
+    .roi-layout { grid-template-columns: 1fr; gap: 32px; }
+    .roi-box { padding: 28px; }
+  }
+
+  /* ─── GUIDE GATE MODAL ────────────────────────────── */
+  .guide-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(26, 39, 68, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 8000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .guide-modal-overlay.open {
+    display: flex;
+    opacity: 1;
+  }
+  .guide-modal {
+    background: var(--white);
+    border-radius: 16px;
+    max-width: 480px;
+    width: 100%;
+    padding: 48px 40px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+    animation: fadeUp 0.4s ease both;
+  }
+  .guide-modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 36px; height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s;
+    color: var(--muted);
+  }
+  .guide-modal-close:hover { background: var(--cream-dark); }
+  .guide-modal-icon {
+    width: 64px; height: 64px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 28px;
+  }
+  .guide-modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .guide-modal-subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .guide-modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .guide-modal-form input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 16px;
+    color: var(--ink);
+    outline: none;
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .guide-modal-form input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 151, 58, 0.15);
+  }
+  .guide-modal-form input::placeholder { color: var(--muted); font-style: italic; }
+  .guide-modal-form button {
+    width: 100%;
+    padding: 16px;
+    background: var(--gold);
+    border: none;
+    border-radius: 8px;
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .guide-modal-form button:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+  .guide-modal-disclaimer {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 16px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .guide-modal-success {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+  }
+  .guide-modal-success.show { display: block; }
+  .guide-modal-success .success-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+  .guide-modal-success h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .guide-modal-success p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 480px) {
+    .guide-modal { padding: 36px 24px; }
+    .guide-modal-title { font-size: 24px; }
+  }
+
+  /* ─── BACK TO TOP ─────────────────────────────────── */
+  .back-to-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 48px; height: 48px;
+    background: var(--navy);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 400;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.3s, transform 0.3s, background 0.2s;
+    pointer-events: none;
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .back-to-top:hover { background: var(--navy-light); }
+  .back-to-top svg { width: 20px; height: 20px; }
+
+  /* ─── ANIMATIONS ──────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.6s ease forwards; }
+  .hero-headline { animation: fadeUp 0.7s 0.1s ease both; }
+  .hero-subhead { animation: fadeUp 0.7s 0.2s ease both; }
+  .hero-cta-group { animation: fadeUp 0.7s 0.3s ease both; }
+  .hero-stats { animation: fadeUp 0.7s 0.4s ease both; }
+  .professor-card { animation: fadeUp 0.8s 0.2s ease both; }
+
+  /* ─── RESPONSIVE ──────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+    .guides-grid { grid-template-columns: 1fr 1fr; }
+    .guides-grid .guide-card.featured { grid-row: auto; grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+
+    .nav-links { display: none; }
+    .nav-hamburger { display: block; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left {
+      padding: 100px 24px 56px;
+      min-height: 0;
+    }
+    .hero-left::after { display: none; }
+    .hero-right { padding: 40px 24px 56px; }
+    .hero-headline { font-size: clamp(32px, 8vw, 48px); }
+    .hero-stats { gap: 24px; }
+    .hero-stat-number { font-size: 26px; }
+
+    .professor-card { max-width: 340px; margin: 0 auto; }
+    .professor-avatar { height: 260px; }
+
+    .section-inner { padding: 0 20px; }
+
+    .about-section { padding: 72px 0; }
+    .about-layout { grid-template-columns: 1fr; gap: 48px; }
+
+    .how-it-works { padding: 72px 0; }
+    .steps-grid { grid-template-columns: 1fr; gap: 56px; }
+    .step { padding: 0 8px; }
+    .step-number { font-size: 120px; letter-spacing: -6px; top: -16px; }
+
+    .cards-section { padding: 72px 0; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .cards-header { flex-direction: column; align-items: flex-start; }
+    .cards-header-right { text-align: left; max-width: none; }
+    .card-rec-name { padding-right: 0; }
+    .card-rec-header { height: auto; min-height: 0; }
+    .card-bonus { height: auto; min-height: 0; }
+
+    .calculator-section { padding: 72px 0; }
+    .calc-layout { grid-template-columns: 1fr; gap: 32px; }
+    .calc-box { padding: 28px; }
+    .calculator-section::before { display: none; }
+
+    .guides-section { padding: 72px 0; }
+    .guides-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+    }
+    .guides-grid .guide-card.featured { grid-row: auto; }
+    .guide-card { padding: 28px; }
+    .guide-card.featured { padding: 32px; }
+    .guide-card.featured .guide-title { font-size: 24px; }
+
+    .newsletter-section { padding: 72px 0; }
+    .newsletter-inner { padding: 0 20px; }
+    .newsletter-title { font-size: 32px; }
+    .newsletter-form { flex-direction: column; gap: 10px; }
+    .newsletter-form input { padding: 16px; }
+    .newsletter-form button { padding: 16px; }
+
+    footer { padding: 48px 0 32px; }
+    .footer-inner { padding: 0 20px; }
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .footer-disclosure { text-align: left; }
+
+    .back-to-top { bottom: 20px; right: 20px; width: 44px; height: 44px; }
+
+    .deep-row { flex-direction: column; gap: 2px; }
+    .deep-row-key { min-width: 0; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-left { padding: 88px 16px 48px; }
+    .hero-right { padding: 32px 16px 48px; }
+    .hero-email-form { flex-direction: column; }
+    .hero-email-form input { padding: 14px 16px; }
+    .hero-email-form button { padding: 14px 16px; }
+    .hero-stats { flex-direction: column; gap: 20px; }
+
+    .section-inner { padding: 0 16px; }
+    .step { padding: 28px 20px; }
+
+    .about-pillars { grid-template-columns: 1fr; }
+
+    .footer-top { grid-template-columns: 1fr; }
+
+    .lang-toggle { padding: 2px 3px; }
+    .lang-btn { padding: 3px 8px; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">
+      <img src="https://PointProfessor.b-cdn.net/Point%20Professor%20background.png" alt="Point Professor">
+    </div>
+    Point Professor
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about" data-en="Our Mission" data-es="Nuestra Misión">Our Mission</a></li>
+    <li><a href="#how-it-works" data-en="How It Works" data-es="Cómo Funciona">How It Works</a></li>
+    <li><a href="#top-cards" data-en="Top Cards" data-es="Mejores Tarjetas">Top Cards</a></li>
+    <li><a href="#calculator" data-en="Calculator" data-es="Calculadora">Calculator</a></li>
+    <li><a href="#roi-calculator" data-en="ROI Analyzer" data-es="Analizador ROI">ROI Analyzer</a></li>
+    <li><a href="#guides" data-en="Guides" data-es="Guías">Guides</a></li>
+    <li><a href="#newsletter" class="nav-cta" data-en="Free Newsletter" data-es="Boletín Gratis">Free Newsletter</a></li>
+  </ul>
+  <div class="nav-right-group">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('es')">ES</button>
+    </div>
+    <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMobileMenu()" data-en="Our Mission" data-es="Nuestra Misión">Our Mission</a>
+  <a href="#how-it-works" onclick="closeMobileMenu()" data-en="How It Works" data-es="Cómo Funciona">How It Works</a>
+  <a href="#top-cards" onclick="closeMobileMenu()" data-en="Top Cards" data-es="Mejores Tarjetas">Top Cards</a>
+  <a href="#calculator" onclick="closeMobileMenu()" data-en="Calculator" data-es="Calculadora">Calculator</a>
+  <a href="#roi-calculator" onclick="closeMobileMenu()" data-en="ROI Analyzer" data-es="Analizador ROI">ROI Analyzer</a>
+  <a href="#guides" onclick="closeMobileMenu()" data-en="Guides" data-es="Guías">Guides</a>
+  <a href="#newsletter" onclick="closeMobileMenu()" class="mobile-cta" data-en="Free Newsletter" data-es="Boletín Gratis">Free Newsletter</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow" data-en="Free Lecture Series" data-es="Serie de Clases Gratis">Free Lecture Series</div>
+    <h1 class="hero-headline">
+      <span data-en="Your First<br><em>Free Flight</em><br>Starts Here." data-es="Tu Primer<br><em>Viaje Gratis</em><br>Empieza Aquí.">Your First<br><em>Free Flight</em><br>Starts Here.</span>
+    </h1>
+    <p class="hero-subhead" data-en="The Point Professor breaks down hotel and flight rewards in plain English. No jargon, no overwhelm. Just a clear playbook for beginners ready to travel smarter." data-es="El Point Professor explica los puntos de hoteles y vuelos en términos simples. Sin tecnicismos, sin complicaciones. Solo una guía clara para principiantes listos para viajar más inteligente.">
+      The Point Professor breaks down hotel and flight rewards in plain English. No jargon, no overwhelm. Just a clear playbook for beginners ready to travel smarter.
+    </p>
+    <div class="hero-cta-group">
+      <div class="hero-email-form">
+        <input type="email" id="hero-email-input" placeholder="your@email.com" data-en-placeholder="your@email.com" data-es-placeholder="tu@email.com">
+        <button data-en="Enroll Free" data-es="Inscríbete Gratis">Enroll Free</button>
+      </div>
+      <div class="hero-disclaimer" data-en="Free to start. Upgrade anytime for premium alerts." data-es="Gratis para empezar. Actualiza cuando quieras para alertas premium.">Free to start. Upgrade anytime for premium alerts.</div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-number">$0</div>
+        <div class="hero-stat-label" data-en="Cost to start" data-es="Costo inicial">Cost to start</div>
+      </div>
+      <div>
+        <div class="hero-stat-number">60k+</div>
+        <div class="hero-stat-label" data-en="Avg. sign-up bonus pts" data-es="Puntos de bono promedio">Avg. sign-up bonus pts</div>
+      </div>
+      <div>
+        <div class="hero-stat-number">1 card</div>
+        <div class="hero-stat-label" data-en="To book your first trip" data-es="Para reservar tu primer viaje">To book your first trip</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="professor-card">
+      <div class="professor-avatar">
+        <img src="https://PointProfessor.b-cdn.net/Point%20Professor%20background.png" alt="The Point Professor">
+      </div>
+      <div class="professor-card-body">
+        <div class="professor-name" data-en="The Point Professor" data-es="El Point Professor">The Point Professor</div>
+        <div class="professor-title" data-en="Your Guide to Free Travel" data-es="Tu Guía para Viajar Gratis">Your Guide to Free Travel</div>
+        <div class="professor-bio" data-en="&ldquo;There is no grade for how you travel &mdash; only the points you leave on the table.&rdquo;" data-es="&ldquo;No hay nota para cómo viajas &mdash; solo los puntos que dejas sobre la mesa.&rdquo;">&ldquo;There is no grade for how you travel &mdash; only the points you leave on the table.&rdquo;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / MISSION -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="about-layout">
+      <div class="about-visual reveal">
+        <div class="about-card-main">
+          <div class="about-avatar-large">
+            <img src="https://PointProfessor.b-cdn.net/Point%20Professor%20background.png" alt="The Point Professor">
+          </div>
+          <div class="about-card-body">
+            <div class="about-name" data-en="The Point Professor" data-es="El Point Professor">The Point Professor</div>
+            <div class="about-title-tag" data-en="Ph.D. in Free Travel" data-es="Doctorado en Viajes Gratis">Ph.D. in Free Travel</div>
+            <div class="about-quote" data-en="&ldquo;I built this because nobody explained points in plain English. Every guide assumed you already knew what you were doing. This one doesn't.&rdquo;" data-es="&ldquo;Creé esto porque nadie explicaba los puntos en términos simples. Todas las guías asumían que ya sabías lo que hacías. Esta no.&rdquo;">&ldquo;I built this because nobody explained points in plain English. Every guide assumed you already knew what you were doing. This one doesn't.&rdquo;</div>
+          </div>
+        </div>
+        <div class="about-floating-card">
+          <div class="about-floating-number">$0</div>
+          <div class="about-floating-label" data-en="Tuition" data-es="Matrícula">Tuition</div>
+        </div>
+      </div>
+
+      <div class="about-content reveal reveal-delay-1">
+        <div class="section-label" data-en="About" data-es="Sobre Nosotros">About</div>
+        <h2 class="section-title" data-en="The Professor's<br>Mission" data-es="La Misión<br>del Profesor">The Professor's<br>Mission</h2>
+        <p class="about-body" data-en="The points world has a problem: it's been designed to confuse you. Complicated transfer partners, confusing award charts, fine print buried in terms and conditions." data-es="El mundo de los puntos tiene un problema: fue diseñado para confundirte. Socios de transferencia complicados, tablas de premios confusas, letra pequeña enterrada en términos y condiciones.">
+          The points world has a problem: it's been designed to confuse you. Complicated transfer partners, confusing award charts, fine print buried in terms and conditions.
+        </p>
+        <p class="about-body" data-en="Point Professor exists to change that. We translate the complexity into a clear, beginner-friendly curriculum so your first free hotel night and first free flight feel inevitable, not impossible." data-es="Point Professor existe para cambiar eso. Traducimos la complejidad en un plan de estudios claro y amigable para principiantes, para que tu primera noche de hotel gratis y tu primer vuelo gratis se sientan inevitables, no imposibles.">
+          Point Professor exists to change that. We translate the complexity into a clear, beginner-friendly curriculum so your first free hotel night and first free flight feel inevitable, not impossible.
+        </p>
+        <div class="about-pillars">
+          <div class="about-pillar">
+            <div class="about-pillar-title" data-en="Plain English" data-es="Lenguaje Simple">Plain English</div>
+            <div class="about-pillar-desc" data-en="No jargon. No assumptions. If you're new, you're in the right place." data-es="Sin tecnicismos. Sin suposiciones. Si eres nuevo, estás en el lugar correcto.">No jargon. No assumptions. If you're new, you're in the right place.</div>
+          </div>
+          <div class="about-pillar">
+            <div class="about-pillar-title" data-en="Unbiased Grades" data-es="Calificaciones Honestas">Unbiased Grades</div>
+            <div class="about-pillar-desc" data-en="Every card gets an honest grade. A+ or C-, you'll know the truth." data-es="Cada tarjeta recibe una calificación honesta. A+ o C-, sabrás la verdad.">Every card gets an honest grade. A+ or C-, you'll know the truth.</div>
+          </div>
+          <div class="about-pillar">
+            <div class="about-pillar-title" data-en="Hotels + Flights" data-es="Hoteles + Vuelos">Hotels + Flights</div>
+            <div class="about-pillar-desc" data-en="Both halves of the equation, covered equally and clearly." data-es="Ambas mitades de la ecuación, cubiertas de forma equitativa y clara.">Both halves of the equation, covered equally and clearly.</div>
+          </div>
+          <div class="about-pillar">
+            <div class="about-pillar-title" data-en="Free to Start" data-es="Gratis para Empezar">Free to Start</div>
+            <div class="about-pillar-desc" data-en="The guides and tools are free. Premium deal alerts and AI advisor coming soon." data-es="Las guías y herramientas son gratis. Alertas premium y asesor de IA próximamente.">The guides and tools are free. Premium deal alerts and AI advisor coming soon.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+  <div class="section-inner">
+    <div class="how-header reveal">
+      <div class="section-label" data-en="The Syllabus" data-es="El Programa">The Syllabus</div>
+      <h2 class="section-title" data-en="Three steps to your<br><em style='font-style:italic;color:var(--gold)'>first free trip</em>" data-es="Tres pasos hacia tu<br><em style='font-style:italic;color:var(--gold)'>primer viaje gratis</em>">Three steps to your<br><em style="font-style:italic;color:var(--gold)">first free trip</em></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-number">01</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C9973A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="4" width="22" height="16" rx="2"/>
+            <line x1="1" y1="10" x2="23" y2="10"/>
+            <line x1="5" y1="15" x2="9" y2="15"/>
+          </svg>
+        </div>
+        <div class="step-title" data-en="Pick the right card" data-es="Elige la tarjeta correcta">Pick the right card</div>
+        <p class="step-desc" data-en="The Professor recommends the best beginner card for your spending habits. One application, 60,000+ points, and you're already most of the way to a free flight or hotel night." data-es="El Profesor recomienda la mejor tarjeta para principiantes según tus hábitos de gasto. Una solicitud, 60,000+ puntos, y ya estás en camino a un vuelo o noche de hotel gratis.">The Professor recommends the best beginner card for your spending habits. One application, 60,000+ points, and you're already most of the way to a free flight or hotel night.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-number">02</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C9973A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+            <polyline points="16 7 22 7 22 13"/>
+          </svg>
+        </div>
+        <div class="step-title" data-en="Stack your points" data-es="Acumula tus puntos">Stack your points</div>
+        <p class="step-desc" data-en="Learn exactly which card to swipe at restaurants, gas stations, groceries, and travel. You're already spending this money, so you might as well earn maximum points doing it." data-es="Aprende exactamente qué tarjeta usar en restaurantes, gasolineras, supermercados y viajes. Ya estás gastando ese dinero, ¿por qué no ganar el máximo de puntos haciéndolo?">Learn exactly which card to swipe at restaurants, gas stations, groceries, and travel. You're already spending this money, so you might as well earn maximum points doing it.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-number">03</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C9973A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+          </svg>
+        </div>
+        <div class="step-title" data-en="Redeem like a pro" data-es="Canjea como un experto">Redeem like a pro</div>
+        <p class="step-desc" data-en="Hotels, flights, upgrades: the Professor walks you through exactly how to redeem for maximum value. No confusion, no wasted points, no paying full price ever again." data-es="Hoteles, vuelos, mejoras: el Profesor te guía exactamente cómo canjear para obtener el máximo valor. Sin confusión, sin puntos desperdiciados, sin pagar precio completo nunca más.">Hotels, flights, upgrades: the Professor walks you through exactly how to redeem for maximum value. No confusion, no wasted points, no paying full price ever again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARD RECOMMENDATIONS -->
+<section class="cards-section" id="top-cards">
+  <div class="section-inner">
+    <div class="cards-header reveal">
+      <div>
+        <div class="section-label" data-en="Professor's Picks" data-es="Selecciones del Profesor">Professor's Picks</div>
+        <h2 class="section-title" data-en="Top Cards for Beginners" data-es="Mejores Tarjetas para Principiantes">Top Cards for Beginners</h2>
+      </div>
+      <div class="cards-header-right" data-en="Click any card to open the Professor's full study guide: earn rates, transfer partners, redemption strategy and more." data-es="Haz clic en cualquier tarjeta para abrir la guía completa del Profesor.">
+        Click any card to open the Professor's full study guide: earn rates, transfer partners, redemption strategy and more.
+      </div>
+    </div>
+    <div class="cards-grid">
+
+      <!-- CHASE SAPPHIRE PREFERRED -->
+      <div class="card-rec reveal">
+        <div class="card-rec-header">
+          <span class="card-rec-badge" data-en="Top Pick" data-es="Mejor Opción">Top Pick</span>
+          <div class="card-rec-name">Chase Sapphire Preferred</div>
+          <div class="card-rec-issuer">CHASE BANK &middot; VISA SIGNATURE</div>
+        </div>
+        <div class="card-rec-body">
+          <div class="card-bonus">
+            <div class="card-bonus-label" data-en="Welcome Bonus" data-es="Bono de Bienvenida">Welcome Bonus</div>
+            <div class="card-bonus-value">60,000</div>
+            <div class="card-bonus-sub" data-en="Ultimate Rewards points after $4,000 spend in 3 months" data-es="puntos tras gastar $4,000 en 3 meses">Ultimate Rewards points after $4,000 spend in 3 months</div>
+          </div>
+          <div class="card-grade">
+            <span class="card-grade-label" data-en="Professor's Grade" data-es="Calificación">Professor's Grade</span>
+            <div class="grade-badge">A+</div>
+          </div>
+          <ul class="card-features">
+            <li>3x on dining, streaming &amp; online groceries</li>
+            <li>2x on all other travel purchases</li>
+            <li>25% more value when booking through Chase Travel</li>
+            <li>$95 annual fee &middot; No foreign transaction fees</li>
+          </ul>
+          <button class="card-expand-trigger" onclick="toggleDeepDive(this)" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            Professor's Study Guide
+          </button>
+          <div class="card-deep-dive">
+            <div class="deep-section">
+              <div class="deep-section-title">Earn Rates</div>
+              <div class="deep-row"><span class="deep-row-key">Dining</span><span class="deep-row-val"><strong>3x</strong> &mdash; restaurants, takeout, eligible delivery</span></div>
+              <div class="deep-row"><span class="deep-row-key">Online Groceries</span><span class="deep-row-val"><strong>3x</strong> &mdash; excludes Target, Walmart, wholesale clubs</span></div>
+              <div class="deep-row"><span class="deep-row-key">Streaming</span><span class="deep-row-val"><strong>3x</strong> &mdash; Netflix, Hulu, Spotify, etc.</span></div>
+              <div class="deep-row"><span class="deep-row-key">Travel</span><span class="deep-row-val"><strong>2x</strong> on all other travel (flights, hotels, transit)</span></div>
+              <div class="deep-row"><span class="deep-row-key">Everything else</span><span class="deep-row-val"><strong>1x</strong> on all other purchases</span></div>
+            </div>
+            <div class="deep-section">
+              <div class="deep-section-title">Transfer Partners (1:1 ratio)</div>
+              <div class="transfer-grid">
+                <a class="transfer-pill" href="https://www.united.com/ual/en/us/fly/mileageplus.html" target="_blank" rel="noopener">United MileagePlus</a>
+                <a class="transfer-pill" href="https://world.hyatt.com/content/gp/en/rewards.html" target="_blank" rel="noopener">World of Hyatt</a>
+                <a class="transfer-pill" href="https://www.southwest.com/rapidrewards/" target="_blank" rel="noopener">Southwest Rapid Rewards</a>
+                <a class="transfer-pill" href="https://www.flyingblue.com" target="_blank" rel="noopener">Air France/KLM Flying Blue</a>
+                <a class="transfer-pill" href="https://www.britishairways.com/executive-club" target="_blank" rel="noopener">British Airways Avios</a>
+                <a class="transfer-pill" href="https://www.singaporeair.com/krisflyer" target="_blank" rel="noopener">Singapore KrisFlyer</a>
+                <a class="transfer-pill" href="https://www.marriott.com/loyalty.mi" target="_blank" rel="noopener">Marriott Bonvoy</a>
+                <a class="transfer-pill" href="https://www.ihg.com/onerewards" target="_blank" rel="noopener">IHG One Rewards</a>
+              </div>
+            </div>
+            <div class="deep-section">
+              <div class="deep-section-title">Key Facts</div>
+              <div class="deep-row"><span class="deep-row-key">Annual Fee</span><span class="deep-row-val"><strong>$95/yr</strong> &mdash; no waiver for year 1</span></div>
+              <div class="deep-row"><span class="deep-row-key">Foreign Transaction</span><span class="deep-row-val">None &mdash; use freely abroad</span></div>
+              <div class="deep-row"><span class="deep-row-key">Credit Needed</span><span class="deep-row-val">Good to Excellent (700+)</span></div>
+              <div class="deep-row"><span class="deep-row-key">Point Value</span><span class="deep-row-val">~$0.018/pt when transferred to airlines</span></div>
+              <div class="deep-row"><span class="deep-row-key">Bonus Value</span><span class="deep-row-val">60k pts ≈ <strong>$750 to $1,100</strong> in travel</span></div>
+            </div>
+            <div class="deep-section">
+              <div class="deep-section-title">Professor's Take</div>
+              <div class="professor-take">The Preferred is the single best first travel card for most people. The <strong>Hyatt transfer partner</strong> alone makes it extraordinary. 60k points can book 2 to 3 free nights at hotels that cost $350 to $500/night. The $95 fee pays for itself the first time you redeem even a modest award. Start here.</div>
+            </div>
+          </div>
+          <a href="#" class="card-apply-btn" style="margin-top:16px" data-en="Apply Now" data-es="Solicitar Ahora">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- AMEX GOLD -->
+      <div class="card-rec reveal reveal-delay-1">
+        <div class="card-rec-header">
+          <span class="card-rec-badge" data-en="Best for Dining" data-es="Mejor para Restaurantes">Best for Dining</span>
+          <div class="card-rec-name">American Express Gold Card</div>
+          <div class="card-rec-issuer">AMERICAN EXPRESS &middot; CHARGE CARD</div>
+        </div>
+        <div class="card-rec-body">
+          <div class="card-bonus">
+            <div class="card-bonus-label" data-en="Welcome Bonus" data-es="Bono de Bienvenida">Welcome Bonus</div>
+            <div class="card-bonus-value">60,000</div>
+            <div class="card-bonus-sub" data-en="Membership Rewards points after $6,000 spend in 6 months" data-es="puntos tras gastar $6,000 en 6 meses">Membership Rewards points after $6,000 spend in 6 months</div>
+          </div>
+          <div class="card-grade">
+            <span class="card-grade-label" data-en="Professor's Grade" data-es="Calificación">Professor's Grade</span>
+            <div class="grade-badge">A</div>
+          </div>
+          <ul class="card-features">
+            <li>4x points at restaurants worldwide</li>
+            <li>4x points at U.S. supermarkets (up to $25k/yr)</li>
+            <li>$120 dining credit + $120 Uber Cash annually</li>
+            <li>$250 annual fee &middot; No foreign transaction fees</li>
+          </ul>
+          <button class="card-expand-trigger" onclick="toggleDeepDive(this)" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            Professor's Study Guide
+          </button>
+          <div class="card-deep-dive">
+            <div class="deep-section">
+              <div class="deep-section-title">Earn Rates</div>
+              <div class="deep-row"><span class="deep-row-key">Restaurants</span><span class="deep-row-val"><strong>4x</strong> &mdash; any restaurant globally, no cap</span></div>
+              <div class="deep-row"><span class="deep-row-key">U.S. Supermarkets</span><span class="deep-row-val"><strong>4x</strong> &mdash; up to $25,000/yr, then 1x</span></div>
+              <div class="deep-row"><span class="deep-row-key">Flights</span><span class="deep-row-val"><strong>3x</strong> &mdash; booked directly with airlines or amextravel.com</span></div>
+              <div class="deep-row"><span class="deep-row-key">Everything else</span><span class="deep-row-val"><strong>1x</strong> on all other purchases</span></div>
+            </div>
+            <div class="deep-section">
+              <div class="deep-section-title">Annual Credits (Offset the Fee)</div>
+              <div class="deep-row"><span class="deep-row-key">Dining Credit</span><span class="deep-row-val"><strong>$120/yr</strong> &mdash; $10/mo at Grubhub, Cheesecake Factory, Goldbelly, Wine.com &amp; more</span></div>
+              <div class="deep-row"><span class="deep-row-key">Uber Cash</span><span class="deep-row-val"><strong>$120/yr</strong> &mdash; $10/mo for Uber Eats or Uber rides (must add card to app)</span></div>
+              <div class="deep-row"><span class="deep-row-key">Net Effective Fee</span><span class="deep-row-val"><strong>$10/yr</strong> if you use all credits &mdash; exceptional value</span></div>
+            </div>
+            <div class="deep-section">
+              <div class="deep-section-title">Transfer Partners (1:1 ratio)</div>
+              <div class="transfer-grid">
+                <a class="transfer-pill" href="https://www.delta.com/skymiles" target="_blank" rel="noopener">Delta SkyMiles</a>
+                <a class="transfer-pill" href="https://www.flyingblue.com" target="_blank" rel="noopener">Air France/KLM Flying Blue</a>
+                <a class="transfer-pill" href="https://www.britishairways.com/executive-club" target="_blank" rel="noopener">British Airways Avios</a>
+                <a class="transfer-pill" href="https://www.ana.co.jp/en/us/amc/" target="_blank" rel="noopener">ANA Mileage Club</a>
+                <a class="transfer-pill" href="https://www.singaporeair.com/krisflyer" target="_blank" rel="noopener">Singapore KrisFlyer</a>
+                <a class="transfer-pill" href="https://www.marriott.com/loyalty.mi" target="_blank" rel="noopener">Marriott Bonvoy</a>
+                <a class="transfer-pill" href="https://www.hilton.com/en/hilton-honors/" target="_blank" rel="noopener">Hilton Honors</a>
+                <a class="transfer-pill" href="https://www.aerlingus.com/aerclub/" target="_blank" rel="noopener">Aer Lingus</a>
+              </div>
+            </div>
+            <div class="deep-section">
+              <div class="deep-section-title">Key Facts</div>
+              <div class="deep-row"><span class="deep-row-key">Annual Fee</span><span class="deep-row-val"><strong>$250/yr</strong> &mdash; justified by credits</span></div>
+              <div class="deep-row"><span class="deep-row-key">Type</span><span class="deep-row-val">Charge card &mdash; no preset spending limit, balance must be paid monthly</span></div>
+              <div class="deep-row"><span class="deep-row-key">Credit Needed</span><span class="deep-row-val">Good to Excellent (700+)</span></div>
+              <div class="deep-row"><span class="deep-row-key">Bonus Value</span><span class="deep-row-val">60k pts ≈ <strong>$750 to $1,200</strong> when transferred to airline partners</span></div>
+            </div>
+            <div class="deep-section">
+              <div class="deep-section-title">Professor's Take</div>
+              <div class="professor-take">If you spend heavily on food (restaurants or groceries) the Gold earns faster than almost anything else. The <strong>4x dining rate</strong> is best in class. The key is actually using the monthly credits; if you do, you're effectively paying $10/year for one of the best points cards in existence. Pair with the Chase Sapphire for travel and they cover every category between them.</div>
+            </div>
+          </div>
+          <a href="#" class="card-apply-btn" style="margin-top:16px" data-en="Apply Now" data-es="Solicitar Ahora">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- CAPITAL ONE VENTUREONE -->
+      <div class="card-rec reveal reveal-delay-2">
+        <div class="card-rec-header">
+          <span class="card-rec-badge" data-en="No Annual Fee" data-es="Sin Cuota Anual">No Annual Fee</span>
+          <div class="card-rec-name">Capital One VentureOne</div>
+          <div class="card-rec-issuer">CAPITAL ONE &middot; VISA SIGNATURE</div>
+        </div>
+        <div class="card-rec-body">
+          <div class="card-bonus">
+            <div class="card-bonus-label" data-en="Welcome Bonus" data-es="Bono de Bienvenida">Welcome Bonus</div>
+            <div class="card-bonus-value">20,000</div>
+            <div class="card-bonus-sub" data-en="miles after $500 spend in the first 3 months" data-es="millas tras gastar $500 en 3 meses">miles after $500 spend in the first 3 months</div>
+          </div>
+          <div class="card-grade">
+            <span class="card-grade-label" data-en="Professor's Grade" data-es="Calificación">Professor's Grade</span>
+            <div class="grade-badge">B+</div>
+          </div>
+          <ul class="card-features">
+            <li>1.25x miles on every purchase, no categories</li>
+            <li>5x miles on hotels &amp; rental cars via Capital One Travel</li>
+            <li>No annual fee &middot; No foreign transaction fees</li>
+            <li>Transfer to 15+ airlines &amp; hotel partners</li>
+          </ul>
+          <button class="card-expand-trigger" onclick="toggleDeepDive(this)" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            Professor's Study Guide
+          </button>
+          <div class="card-deep-dive">
+            <div class="deep-section">
+              <div class="deep-section-title">Earn Rates</div>
+              <div class="deep-row"><span class="deep-row-key">Everything</span><span class="deep-row-val"><strong>1.25x</strong> miles on every purchase, no categories to track</span></div>
+              <div class="deep-row"><span class="deep-row-key">Capital One Travel</span><span class="deep-row-val"><strong>5x</strong> on hotels and rental cars booked through portal</span></div>
+            </div>
+            <div class="deep-section">
+              <div class="deep-section-title">Transfer Partners</div>
+              <div class="transfer-grid">
+                <a class="transfer-pill" href="https://www.aircanada.com/aeroplan" target="_blank" rel="noopener">Air Canada Aeroplan</a>
+                <a class="transfer-pill" href="https://www.flyingblue.com" target="_blank" rel="noopener">Air France/KLM Flying Blue</a>
+                <a class="transfer-pill" href="https://www.lifemiles.com" target="_blank" rel="noopener">Avianca LifeMiles</a>
+                <a class="transfer-pill" href="https://www.britishairways.com/executive-club" target="_blank" rel="noopener">British Airways Avios</a>
+                <a class="transfer-pill" href="https://www.turkishairlines.com/miles-and-smiles/" target="_blank" rel="noopener">Turkish Airlines Miles&amp;Smiles</a>
+                <a class="transfer-pill" href="https://www.wyndhamhotels.com/wyndham-rewards" target="_blank" rel="noopener">Wyndham Rewards</a>
+              </div>
+              <div style="font-size:12px;color:var(--muted);margin-top:8px;font-style:italic">Note: Most Capital One partners transfer at 2:1.5 ratio (not 1:1). Factor this into your math.</div>
+            </div>
+            <div class="deep-section">
+              <div class="deep-section-title">Key Facts</div>
+              <div class="deep-row"><span class="deep-row-key">Annual Fee</span><span class="deep-row-val"><strong>$0</strong> &mdash; forever</span></div>
+              <div class="deep-row"><span class="deep-row-key">Foreign Transaction</span><span class="deep-row-val">None &mdash; solid international card</span></div>
+              <div class="deep-row"><span class="deep-row-key">Credit Needed</span><span class="deep-row-val">Good (670+) &mdash; more accessible than Chase/Amex</span></div>
+              <div class="deep-row"><span class="deep-row-key">Bonus Value</span><span class="deep-row-val">20k miles ≈ <strong>$200</strong> as travel credit, or ~$300 transferred to Aeroplan</span></div>
+            </div>
+            <div class="deep-section">
+              <div class="deep-section-title">Professor's Take</div>
+              <div class="professor-take">This is the <strong>zero-risk starter card</strong>. No annual fee means you can hold it forever without cost, keeping your credit history and Capital One miles active. The 20k bonus is modest but the $500 spend requirement is so low almost anyone can hit it. Use it as your everyday catch-all card while you build toward a Chase or Amex. The transfer program is weaker than Chase/Amex, but Avianca LifeMiles is a sleeper hit for Star Alliance redemptions.</div>
+            </div>
+          </div>
+          <a href="#" class="card-apply-btn" style="margin-top:16px" data-en="Apply Now" data-es="Solicitar Ahora">Apply Now</a>
+        </div>
+      </div>
+
+    </div>
+    <p class="affiliate-note reveal" data-en="Professor's links are affiliate links. We may earn a commission when you're approved, at no cost to you. The Professor only recommends cards he'd use himself." data-es="Los enlaces del Profesor son enlaces de afiliado. Podemos ganar una comisión cuando te aprueben, sin costo para ti. El Profesor solo recomienda tarjetas que él mismo usaría.">
+      Professor's links are affiliate links. We may earn a commission when you're approved, at no cost to you. The Professor only recommends cards he'd use himself.
+    </p>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calculator-section" id="calculator">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label" style="color:var(--gold);" data-en="The Lab" data-es="El Laboratorio">The Lab</div>
+      <h2 class="section-title" data-en="What are your points<br>actually worth?" data-es="¿Cuánto valen<br>realmente tus puntos?">What are your points<br>actually worth?</h2>
+    </div>
+    <div class="calc-layout">
+      <div class="reveal">
+        <p class="calc-intro" data-en="Most people have no idea what their points are actually worth in dollars. The Professor's calculator shows you exactly what your current balance can buy: hotel nights, flights, or cash back value." data-es="La mayoría de las personas no sabe cuánto valen sus puntos en dólares. La calculadora del Profesor te muestra exactamente qué puede comprar tu saldo actual: noches de hotel, vuelos o valor en efectivo.">
+          Most people have no idea what their points are actually worth in dollars. The Professor's calculator shows you exactly what your current balance can buy: hotel nights, flights, or cash back value.
+        </p>
+        <div class="calc-source-note" data-en="Calculated using current market valuations (2026)" data-es="Calculado con valuaciones actuales del mercado (2026)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          Calculated using current market valuations (2026)
+        </div>
+      </div>
+      <div class="calc-box reveal reveal-delay-1">
+        <div class="calc-field">
+          <label data-en="Your Points Program" data-es="Tu Programa de Puntos">Your Points Program</label>
+          <select id="calc-program">
+            <option value="chase">Chase Ultimate Rewards</option>
+            <option value="amex">Amex Membership Rewards</option>
+            <option value="capital">Capital One Miles</option>
+            <option value="hyatt">World of Hyatt</option>
+            <option value="hilton">Hilton Honors</option>
+            <option value="marriott">Marriott Bonvoy</option>
+            <option value="united">United MileagePlus</option>
+            <option value="delta">Delta SkyMiles</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label data-en="Your Current Balance" data-es="Tu Saldo Actual">Your Current Balance</label>
+          <input type="number" id="calc-balance" placeholder="e.g. 60000" min="0" inputmode="numeric">
+        </div>
+        <div class="calc-field">
+          <label data-en="Redemption Type" data-es="Tipo de Canje">Redemption Type</label>
+          <select id="calc-type">
+            <option value="flight" data-en="Flight (Economy)" data-es="Vuelo (Económica)">Flight (Economy)</option>
+            <option value="business" data-en="Flight (Business Class)" data-es="Vuelo (Clase Ejecutiva)">Flight (Business Class)</option>
+            <option value="hotel" data-en="Hotel Night" data-es="Noche de Hotel">Hotel Night</option>
+            <option value="cash" data-en="Cash Back Value" data-es="Valor en Efectivo">Cash Back Value</option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="calculatePoints()" data-en="Calculate My Value" data-es="Calcular Mi Valor">Calculate My Value</button>
+        <div class="calc-result" id="calc-result">
+          <div class="calc-result-value" id="result-value">$0</div>
+          <div class="calc-result-label" id="result-label" data-en="Estimated value of your points" data-es="Valor estimado de tus puntos">Estimated value of your points</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section class="roi-section" id="roi-calculator">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label" data-en="Annual Fee Analyzer" data-es="Analizador de Cuota Anual">Annual Fee Analyzer</div>
+      <h2 class="section-title" data-en="Is your card's annual fee<br>actually worth it?" data-es="¿Vale la pena<br>la cuota anual de tu tarjeta?">Is your card's annual fee<br>actually worth it?</h2>
+    </div>
+    <div class="roi-layout">
+      <div class="reveal">
+        <p class="calc-intro" style="color:var(--ink-soft);" data-en="Most people overpay or underpay for their credit card. Enter your monthly spending and the Professor will calculate whether your card's annual fee pays for itself in rewards, or if you're leaving money on the table." data-es="La mayoría de las personas paga de más o de menos por su tarjeta de crédito. Ingresa tus gastos mensuales y el Profesor calculará si la cuota anual de tu tarjeta se paga sola en recompensas.">
+          Most people overpay or underpay for their credit card. Enter your monthly spending and the Professor will calculate whether your card's annual fee pays for itself in rewards, or if you're leaving money on the table.
+        </p>
+      </div>
+      <div class="roi-box reveal reveal-delay-1">
+        <div class="calc-field">
+          <label style="color:var(--gold);" data-en="Select Your Card" data-es="Selecciona Tu Tarjeta">Select Your Card</label>
+          <select id="roi-card" style="background:var(--white);color:var(--ink);border:1px solid var(--rule);">
+            <option value="csp">Chase Sapphire Preferred ($95/yr)</option>
+            <option value="amex-gold">Amex Gold ($250/yr)</option>
+            <option value="csr">Chase Sapphire Reserve ($550/yr)</option>
+            <option value="amex-plat">Amex Platinum ($695/yr)</option>
+            <option value="venture-x">Capital One Venture X ($395/yr)</option>
+            <option value="venture-one">Capital One VentureOne ($0/yr)</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label style="color:var(--gold);" data-en="Monthly Dining Spend" data-es="Gasto Mensual en Restaurantes">Monthly Dining Spend</label>
+          <input type="number" id="roi-dining" placeholder="e.g. 400" min="0" inputmode="numeric" style="background:var(--white);color:var(--ink);border:1px solid var(--rule);">
+        </div>
+        <div class="calc-field">
+          <label style="color:var(--gold);" data-en="Monthly Grocery Spend" data-es="Gasto Mensual en Supermercado">Monthly Grocery Spend</label>
+          <input type="number" id="roi-grocery" placeholder="e.g. 600" min="0" inputmode="numeric" style="background:var(--white);color:var(--ink);border:1px solid var(--rule);">
+        </div>
+        <div class="calc-field">
+          <label style="color:var(--gold);" data-en="Monthly Travel Spend" data-es="Gasto Mensual en Viajes">Monthly Travel Spend</label>
+          <input type="number" id="roi-travel" placeholder="e.g. 200" min="0" inputmode="numeric" style="background:var(--white);color:var(--ink);border:1px solid var(--rule);">
+        </div>
+        <div class="calc-field">
+          <label style="color:var(--gold);" data-en="Monthly Everything Else" data-es="Gasto Mensual en Todo lo Demás">Monthly Everything Else</label>
+          <input type="number" id="roi-other" placeholder="e.g. 1500" min="0" inputmode="numeric" style="background:var(--white);color:var(--ink);border:1px solid var(--rule);">
+        </div>
+        <button class="calc-btn" onclick="calculateROI()" data-en="Analyze My ROI" data-es="Analizar Mi ROI">Analyze My ROI</button>
+        <div class="roi-result" id="roi-result">
+          <div class="roi-result-header">
+            <div class="roi-result-label" data-en="Net Annual Value" data-es="Valor Neto Anual">Net Annual Value</div>
+            <div class="roi-result-value" id="roi-net">$0</div>
+          </div>
+          <div class="roi-breakdown">
+            <div class="roi-line"><span data-en="Points earned (at ~1.8&cent;/pt)" data-es="Puntos ganados (~1.8&cent;/pt)">Points earned (at ~1.8&cent;/pt)</span><span class="roi-line-val" id="roi-points-val">$0</span></div>
+            <div class="roi-line"><span data-en="Annual credits &amp; perks" data-es="Créditos anuales y beneficios">Annual credits &amp; perks</span><span class="roi-line-val" id="roi-credits-val">$0</span></div>
+            <div class="roi-line"><span data-en="Annual fee" data-es="Cuota anual">Annual fee</span><span class="roi-line-val" id="roi-fee-val">-$0</span></div>
+          </div>
+          <div class="roi-verdict" id="roi-verdict"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDES -->
+<section class="guides-section" id="guides">
+  <div class="section-inner">
+    <div class="guides-header reveal">
+      <div>
+        <div class="section-label" data-en="The Syllabus" data-es="El Programa">The Syllabus</div>
+        <h2 class="section-title" data-en="Beginner Guides" data-es="Guías para Principiantes">Beginner Guides</h2>
+      </div>
+    </div>
+    <div class="guides-grid reveal">
+      <a href="javascript:void(0)" class="guide-card featured" onclick="openGuideGate(this)">
+        <div class="guide-cat" data-en="Start Here" data-es="Empieza Aquí">Start Here</div>
+        <div class="guide-title" data-en="The Complete Beginner's Guide to Points &amp; Miles in 2026" data-es="La Guía Completa para Principiantes de Puntos y Millas en 2026">The Complete Beginner's Guide to Points &amp; Miles in 2026</div>
+        <div class="guide-excerpt" data-en="Everything you need to know before applying for your first travel card. The Professor walks you through the entire ecosystem: what points are worth, how to earn them fast, and how to redeem them for flights and hotels without paying a dime." data-es="Todo lo que necesitas saber antes de solicitar tu primera tarjeta de viaje. El Profesor te guía por todo el ecosistema: cuánto valen los puntos, cómo acumularlos rápido y cómo canjearlos por vuelos y hoteles sin pagar un centavo.">Everything you need to know before applying for your first travel card. The Professor walks you through the entire ecosystem: what points are worth, how to earn them fast, and how to redeem them for flights and hotels without paying a dime.</div>
+        <div class="guide-read-more" data-en="Read the Guide" data-es="Leer la Guía">Read the Guide</div>
+      </a>
+      <a href="javascript:void(0)" class="guide-card" onclick="openGuideGate(this)">
+        <div class="guide-cat" data-en="Hotels" data-es="Hoteles">Hotels</div>
+        <div class="guide-title" data-en="How to Book a Free Hotel Night Using Points" data-es="Cómo Reservar una Noche de Hotel Gratis con Puntos">How to Book a Free Hotel Night Using Points</div>
+        <div class="guide-excerpt" data-en="Step-by-step walkthrough of your first hotel points redemption." data-es="Guía paso a paso para tu primer canje de puntos en hotel.">Step-by-step walkthrough of your first hotel points redemption.</div>
+        <div class="guide-read-more" data-en="Read Guide" data-es="Leer Guía">Read Guide</div>
+      </a>
+      <a href="javascript:void(0)" class="guide-card" onclick="openGuideGate(this)">
+        <div class="guide-cat" data-en="Credit Cards" data-es="Tarjetas de Crédito">Credit Cards</div>
+        <div class="guide-title" data-en="Chase vs. Amex: Which Ecosystem is Right for You?" data-es="Chase vs. Amex: ¿Cuál Ecosistema es el Correcto para Ti?">Chase vs. Amex: Which Ecosystem is Right for You?</div>
+        <div class="guide-excerpt" data-en="The two biggest points programs explained side by side." data-es="Los dos programas de puntos más grandes explicados lado a lado.">The two biggest points programs explained side by side.</div>
+        <div class="guide-read-more" data-en="Read Guide" data-es="Leer Guía">Read Guide</div>
+      </a>
+      <a href="javascript:void(0)" class="guide-card" onclick="openGuideGate(this)">
+        <div class="guide-cat" data-en="Strategy" data-es="Estrategia">Strategy</div>
+        <div class="guide-title" data-en="How to Hit a Sign-Up Bonus Without Overspending" data-es="Cómo Alcanzar el Bono de Bienvenida Sin Gastar de Más">How to Hit a Sign-Up Bonus Without Overspending</div>
+        <div class="guide-excerpt" data-en="Smart ways to meet spending requirements naturally." data-es="Formas inteligentes de cumplir los requisitos de gasto de forma natural.">Smart ways to meet spending requirements naturally.</div>
+        <div class="guide-read-more" data-en="Read Guide" data-es="Leer Guía">Read Guide</div>
+      </a>
+      <a href="javascript:void(0)" class="guide-card" onclick="openGuideGate(this)">
+        <div class="guide-cat" data-en="Flights" data-es="Vuelos">Flights</div>
+        <div class="guide-title" data-en="Your First Award Flight: A Step-by-Step Booking Guide" data-es="Tu Primer Vuelo con Puntos: Guía de Reserva Paso a Paso">Your First Award Flight: A Step-by-Step Booking Guide</div>
+        <div class="guide-excerpt" data-en="From searching availability to clicking confirm: the Professor's process." data-es="Desde buscar disponibilidad hasta confirmar: el proceso del Profesor.">From searching availability to clicking confirm: the Professor's process.</div>
+        <div class="guide-read-more" data-en="Read Guide" data-es="Leer Guía">Read Guide</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section" id="newsletter">
+  <div class="newsletter-inner reveal">
+    <div class="newsletter-icon">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1A2744" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>
+    </div>
+    <h2 class="newsletter-title" data-en="Office Hours, Every Week" data-es="Horas de Consulta, Cada Semana">Office Hours, Every Week</h2>
+    <p class="newsletter-sub" data-en="The Professor's free weekly newsletter delivers the best points deals, new card offers, and beginner lessons straight to your inbox." data-es="El boletín semanal gratuito del Profesor entrega las mejores ofertas de puntos, nuevas tarjetas y lecciones para principiantes directo a tu bandeja de entrada.">
+      The Professor's free weekly newsletter delivers the best points deals, new card offers, and beginner lessons straight to your inbox.
+    </p>
+    <div class="newsletter-form">
+      <input type="email" id="newsletter-email" placeholder="Enter your email address..." data-en-placeholder="Enter your email address..." data-es-placeholder="Ingresa tu correo electrónico...">
+      <button data-en="Enroll Free" data-es="Inscríbete Gratis">Enroll Free</button>
+    </div>
+    <div class="newsletter-perks">
+      <span class="newsletter-perk" data-en="Weekly deal alerts" data-es="Alertas semanales de ofertas">Weekly deal alerts</span>
+      <span class="newsletter-perk" data-en="Beginner-friendly" data-es="Amigable para principiantes">Beginner-friendly</span>
+      <span class="newsletter-perk" data-en="Free to start" data-es="Gratis para empezar">Free to start</span>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE GATE MODAL -->
+<div class="guide-modal-overlay" id="guide-modal">
+  <div class="guide-modal">
+    <button class="guide-modal-close" onclick="closeGuideGate()" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="guide-form-view">
+      <div class="guide-modal-icon">🎓</div>
+      <div class="guide-modal-title" id="guide-modal-title" data-en="Unlock This Guide" data-es="Desbloquea Esta Guía">Unlock This Guide</div>
+      <div class="guide-modal-subtitle" data-en="Enter your email to get instant access to the Professor's guides. You'll also receive weekly points tips and deal alerts." data-es="Ingresa tu email para acceso instantáneo a las guías del Profesor. También recibirás consejos semanales de puntos y alertas de ofertas.">Enter your email to get instant access to the Professor's guides. You'll also receive weekly points tips and deal alerts.</div>
+      <div class="guide-modal-form">
+        <input type="text" id="guide-gate-name" placeholder="First name..." data-en-placeholder="First name..." data-es-placeholder="Tu nombre...">
+        <input type="email" id="guide-gate-email" placeholder="your@email.com" data-en-placeholder="your@email.com" data-es-placeholder="tu@correo.com">
+        <button onclick="submitGuideGate()" data-en="Get Free Access" data-es="Obtener Acceso Gratis">Get Free Access</button>
+      </div>
+      <div class="guide-modal-disclaimer" data-en="Free forever. No spam. Unsubscribe anytime." data-es="Gratis para siempre. Sin spam. Cancela cuando quieras.">Free forever. No spam. Unsubscribe anytime.</div>
+    </div>
+    <div class="guide-modal-success" id="guide-success-view">
+      <div class="success-icon">✅</div>
+      <h3 data-en="You're In!" data-es="¡Estás dentro!">You're In!</h3>
+      <p data-en="Check your inbox for the guide. Welcome to class, Professor's orders." data-es="Revisa tu bandeja para la guía. Bienvenido a clase, órdenes del Profesor.">Check your inbox for the guide. Welcome to class, Professor's orders.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">
+          <div class="logo-mark" style="width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);flex-shrink:0;">
+            <img src="https://PointProfessor.b-cdn.net/Point%20Professor%20background.png" alt="Point Professor" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;">
+          </div>
+          Point Professor
+        </div>
+        <p class="footer-brand-desc" data-en="The beginner's guide to earning and redeeming hotel and flight points. Free, forever." data-es="La guía para principiantes para ganar y canjear puntos de hoteles y vuelos. Gratis, para siempre.">The beginner's guide to earning and redeeming hotel and flight points. Free, forever.</p>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en="Learn" data-es="Aprender">Learn</div>
+        <ul class="footer-links">
+          <li><a href="#" data-en="Beginner's Guide" data-es="Guía para Principiantes">Beginner's Guide</a></li>
+          <li><a href="#" data-en="Top Cards" data-es="Mejores Tarjetas">Top Cards</a></li>
+          <li><a href="#" data-en="Hotel Points" data-es="Puntos de Hotel">Hotel Points</a></li>
+          <li><a href="#" data-en="Flight Points" data-es="Puntos de Vuelo">Flight Points</a></li>
+          <li><a href="#" data-en="Points Calculator" data-es="Calculadora de Puntos">Points Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en="Programs" data-es="Programas">Programs</div>
+        <ul class="footer-links">
+          <li><a href="https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred" target="_blank" rel="noopener">Chase Ultimate Rewards</a></li>
+          <li><a href="https://www.americanexpress.com/us/credit-cards/category/travel-rewards/" target="_blank" rel="noopener">Amex Membership Rewards</a></li>
+          <li><a href="https://world.hyatt.com/content/gp/en/rewards.html" target="_blank" rel="noopener">World of Hyatt</a></li>
+          <li><a href="https://www.hilton.com/en/hilton-honors/" target="_blank" rel="noopener">Hilton Honors</a></li>
+          <li><a href="https://www.delta.com/skymiles" target="_blank" rel="noopener">Delta SkyMiles</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en="More" data-es="Más">More</div>
+        <ul class="footer-links">
+          <li><a href="#" data-en="Newsletter" data-es="Boletín">Newsletter</a></li>
+          <li><a href="#" data-en="About the Professor" data-es="Sobre el Profesor">About the Professor</a></li>
+          <li><a href="#" data-en="Contact" data-es="Contacto">Contact</a></li>
+          <li><a href="#" data-en="Privacy Policy" data-es="Política de Privacidad">Privacy Policy</a></li>
+          <li><a href="#" data-en="Advertiser Disclosure" data-es="Divulgación de Anunciantes">Advertiser Disclosure</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy" data-en="© 2026 Point Professor. All rights reserved." data-es="© 2026 Point Professor. Todos los derechos reservados.">© 2026 Point Professor. All rights reserved.</div>
+      <div class="footer-disclosure" data-en="Advertiser Disclosure: Point Professor may receive compensation when you are approved for offers on this site. This does not affect our recommendations or card grades." data-es="Divulgación de Anunciantes: Point Professor puede recibir compensación cuando seas aprobado para ofertas en este sitio. Esto no afecta nuestras recomendaciones ni calificaciones de tarjetas.">Advertiser Disclosure: Point Professor may receive compensation when you are approved for offers on this site. This does not affect our recommendations or card grades.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#C9973A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<script>
+// ─── MOBILE MENU ────────────────────────────────────
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const hamburger = document.querySelector('.nav-hamburger');
+  const isOpen = menu.classList.contains('open');
+
+  if (isOpen) {
+    closeMobileMenu();
+  } else {
+    menu.classList.add('open');
+    hamburger.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const hamburger = document.querySelector('.nav-hamburger');
+  menu.classList.remove('open');
+  hamburger.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ─── NAV SCROLL EFFECT ──────────────────────────────
+let lastScroll = 0;
+window.addEventListener('scroll', function() {
+  const nav = document.querySelector('nav');
+  const backToTop = document.getElementById('backToTop');
+
+  if (window.scrollY > 100) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+
+  if (window.scrollY > 600) {
+    backToTop.classList.add('visible');
+  } else {
+    backToTop.classList.remove('visible');
+  }
+}, { passive: true });
+
+// ─── SCROLL REVEAL ──────────────────────────────────
+const revealObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.1,
+  rootMargin: '0px 0px -60px 0px'
+});
+
+document.querySelectorAll('.reveal').forEach(function(el) {
+  revealObserver.observe(el);
+});
+
+// ─── CARD DEEP DIVE TOGGLE ──────────────────────────
+function toggleDeepDive(btn) {
+  const dive = btn.nextElementSibling;
+  const isOpen = dive.classList.contains('open');
+  dive.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  btn.setAttribute('aria-expanded', String(!isOpen));
+}
+
+// ─── POINTS CALCULATOR ──────────────────────────────
+const pointValues = {
+  chase:   { flight: 1.8, business: 2.0, hotel: 1.5, cash: 1.0 },
+  amex:    { flight: 1.7, business: 2.0, hotel: 1.4, cash: 0.6 },
+  capital: { flight: 1.7, business: 1.8, hotel: 1.5, cash: 1.0 },
+  hyatt:   { flight: 1.7, business: 1.9, hotel: 1.7, cash: 0.5 },
+  hilton:  { flight: 0.5, business: 0.6, hotel: 0.6, cash: 0.4 },
+  marriott:{ flight: 0.8, business: 1.0, hotel: 0.8, cash: 0.7 },
+  united:  { flight: 1.2, business: 1.5, hotel: 1.0, cash: 1.0 },
+  delta:   { flight: 1.1, business: 1.4, hotel: 1.0, cash: 1.0 },
+};
+
+function calculatePoints() {
+  const program = document.getElementById('calc-program').value;
+  const balance = parseFloat(document.getElementById('calc-balance').value) || 0;
+  const type = document.getElementById('calc-type').value;
+  const lang = document.documentElement.getAttribute('lang') || 'en';
+
+  if (!balance || balance <= 0) {
+    alert(lang === 'es' ? 'Por favor ingresa tu saldo de puntos.' : 'Please enter your points balance.');
+    return;
+  }
+
+  const centsPerPoint = pointValues[program][type];
+  const totalValue = (balance * centsPerPoint / 100).toFixed(0);
+
+  const labels = {
+    en: {
+      flight: 'estimated value for economy flights',
+      business: 'estimated value for business class flights',
+      hotel: 'estimated value for hotel nights',
+      cash: 'estimated cash back value',
+    },
+    es: {
+      flight: 'valor estimado para vuelos en económica',
+      business: 'valor estimado para vuelos en clase ejecutiva',
+      hotel: 'valor estimado para noches de hotel',
+      cash: 'valor estimado en efectivo',
+    }
+  };
+
+  document.getElementById('result-value').textContent = '$' + Number(totalValue).toLocaleString();
+  document.getElementById('result-label').textContent = labels[lang][type];
+  document.getElementById('calc-result').classList.add('visible');
+}
+
+// ─── ROI CALCULATOR ─────────────────────────────────
+const cardData = {
+  'csp':         { fee: 95,  credits: 0,   dining: 3, grocery: 1, travel: 2, other: 1, ppv: 1.8 },
+  'amex-gold':   { fee: 250, credits: 240, dining: 4, grocery: 4, travel: 3, other: 1, ppv: 1.7 },
+  'csr':         { fee: 550, credits: 300, dining: 3, grocery: 1, travel: 3, other: 1, ppv: 1.8 },
+  'amex-plat':   { fee: 695, credits: 400, dining: 1, grocery: 1, travel: 5, other: 1, ppv: 1.7 },
+  'venture-x':   { fee: 395, credits: 300, dining: 2, grocery: 2, travel: 5, other: 2, ppv: 1.7 },
+  'venture-one': { fee: 0,   credits: 0,   dining: 1.25, grocery: 1.25, travel: 1.25, other: 1.25, ppv: 1.7 },
+};
+
+function calculateROI() {
+  var card = cardData[document.getElementById('roi-card').value];
+  var dining  = parseFloat(document.getElementById('roi-dining').value) || 0;
+  var grocery = parseFloat(document.getElementById('roi-grocery').value) || 0;
+  var travel  = parseFloat(document.getElementById('roi-travel').value) || 0;
+  var other   = parseFloat(document.getElementById('roi-other').value) || 0;
+  var lang = document.documentElement.getAttribute('lang') || 'en';
+
+  if (dining + grocery + travel + other <= 0) {
+    alert(lang === 'es' ? 'Ingresa al menos un monto de gasto mensual.' : 'Enter at least one monthly spend amount.');
+    return;
+  }
+
+  var annualPts = ((dining * card.dining) + (grocery * card.grocery) + (travel * card.travel) + (other * card.other)) * 12;
+  var ptsValue = Math.round(annualPts * card.ppv / 100);
+  var netValue = ptsValue + card.credits - card.fee;
+
+  document.getElementById('roi-points-val').textContent = '+$' + ptsValue.toLocaleString();
+  document.getElementById('roi-credits-val').textContent = card.credits > 0 ? '+$' + card.credits.toLocaleString() : '$0';
+  document.getElementById('roi-fee-val').textContent = card.fee > 0 ? '-$' + card.fee.toLocaleString() : '$0';
+
+  var netEl = document.getElementById('roi-net');
+  netEl.textContent = (netValue >= 0 ? '+$' : '-$') + Math.abs(netValue).toLocaleString();
+  netEl.className = 'roi-result-value ' + (netValue >= 0 ? 'roi-positive' : 'roi-negative');
+
+  var verdictEl = document.getElementById('roi-verdict');
+  if (netValue > 200) {
+    verdictEl.innerHTML = lang === 'es'
+      ? '<strong>Excelente.</strong> Esta tarjeta se paga sola y mucho más con tus hábitos de gasto.'
+      : '<strong>Excellent.</strong> This card more than pays for itself with your spending habits.';
+  } else if (netValue > 0) {
+    verdictEl.innerHTML = lang === 'es'
+      ? '<strong>Vale la pena.</strong> Estás ganando más en recompensas de lo que pagas en cuota.'
+      : '<strong>Worth it.</strong> You\'re earning more in rewards than you pay in fees.';
+  } else if (netValue > -50) {
+    verdictEl.innerHTML = lang === 'es'
+      ? '<strong>Casi neutral.</strong> Considera si los beneficios de viaje justifican la diferencia.'
+      : '<strong>Close to break-even.</strong> Consider whether the travel perks justify the gap.';
+  } else {
+    verdictEl.innerHTML = lang === 'es'
+      ? '<strong>Reconsidera.</strong> Podrías obtener mejor valor con una tarjeta de menor cuota. El Profesor recomienda revisar las tarjetas arriba.'
+      : '<strong>Reconsider.</strong> You may get better value from a lower-fee card. The Professor recommends reviewing the cards above.';
+  }
+
+  document.getElementById('roi-result').classList.add('visible');
+}
+
+// ─── GUIDE GATE MODAL ──────────────────────────────
+var guideGateUnlocked = false;
+var pendingGuideTitle = '';
+
+function openGuideGate(el) {
+  if (guideGateUnlocked) return; // already subscribed, let them through
+  var title = el.querySelector('.guide-title');
+  pendingGuideTitle = title ? title.textContent : '';
+  var modal = document.getElementById('guide-modal');
+  document.getElementById('guide-form-view').style.display = '';
+  document.getElementById('guide-success-view').classList.remove('show');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(function() {
+    document.getElementById('guide-gate-name').focus();
+  }, 300);
+}
+
+function closeGuideGate() {
+  document.getElementById('guide-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function submitGuideGate() {
+  var name = document.getElementById('guide-gate-name').value.trim();
+  var email = document.getElementById('guide-gate-email').value.trim();
+  var lang = document.documentElement.getAttribute('lang') || 'en';
+
+  if (!name) {
+    alert(lang === 'es' ? 'Por favor ingresa tu nombre.' : 'Please enter your first name.');
+    return;
+  }
+  if (!email || email.indexOf('@') === -1) {
+    alert(lang === 'es' ? 'Por favor ingresa un email válido.' : 'Please enter a valid email.');
+    return;
+  }
+
+  // Hide form, show success
+  document.getElementById('guide-form-view').style.display = 'none';
+  document.getElementById('guide-success-view').classList.add('show');
+  guideGateUnlocked = true;
+
+  // Close after delay
+  setTimeout(function() {
+    closeGuideGate();
+  }, 2500);
+}
+
+// Close modal on overlay click
+document.getElementById('guide-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeGuideGate();
+});
+
+// Close modal on Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeGuideGate();
+});
+
+// ─── LANGUAGE TOGGLE ────────────────────────────────
+function setLang(lang) {
+  document.documentElement.setAttribute('lang', lang);
+
+  document.querySelectorAll('.lang-btn').forEach(function(btn) {
+    btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+  });
+
+  document.querySelectorAll('[data-en]').forEach(function(el) {
+    var text = el.getAttribute('data-' + lang);
+    if (!text) return;
+    if (text.indexOf('<') !== -1) {
+      el.innerHTML = text;
+    } else {
+      el.textContent = text;
+    }
+  });
+
+  document.querySelectorAll('[data-en-placeholder]').forEach(function(el) {
+    el.placeholder = el.getAttribute('data-' + lang + '-placeholder') || el.placeholder;
+  });
+
+  document.querySelectorAll('select#calc-type option').forEach(function(opt) {
+    var t = opt.getAttribute('data-' + lang);
+    if (t) opt.textContent = t;
+  });
+
+  document.getElementById('calc-result').classList.remove('visible');
+}
+</script>
+
+</body>
+</html>
